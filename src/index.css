@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* REDZONE Design System - Dark Elite Fitness Theme */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core dark palette */
+    --background: 0 0% 4%;
+    --background-secondary: 0 0% 7%;
+    --background-tertiary: 0 0% 10%;
+    --foreground: 0 0% 100%;
+    --foreground-muted: 0 0% 81%;
+
+    /* Primary blue accent - from HugeLabs logo */
+    --primary: 217 100% 52%;
+    --primary-glow: 217 100% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Card surfaces */
+    --card: 0 0% 7%;
+    --card-hover: 0 0% 9%;
+    --card-foreground: 0 0% 100%;
+
+    /* Popover */
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Secondary surfaces */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted elements */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Accent matches primary */
+    --accent: 217 100% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 0 0% 18%;
+    --input: 0 0% 15%;
+    --ring: 217 100% 52%;
+
+    --radius: 1rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 217 100% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 217 100% 52%;
+
+    /* Custom gradients */
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 7%) 0%, hsl(0 0% 4%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 9%) 0%, hsl(0 0% 6%) 100%);
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(0 0% 4% / 0.8) 50%, hsl(0 0% 4%) 100%);
+    --gradient-blue: linear-gradient(135deg, hsl(217 100% 52%) 0%, hsl(217 100% 42%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 30px -5px hsl(217 100% 52% / 0.4);
+    --shadow-glow-sm: 0 0 15px -3px hsl(217 100% 52% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  /* Red glow effect */
+  .glow-red {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-red-sm {
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  /* Card hover lift */
+  .card-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-lift:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Image zoom on hover */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+
+  .img-zoom img {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  .img-zoom:hover img {
+    @apply scale-110;
+  }
+
+  /* Underline animation */
+  .underline-hover {
+    @apply relative;
+  }
+
+  .underline-hover::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .underline-hover:hover::after {
+    @apply w-full;
+  }
+
+  /* Gradient overlay */
+  .overlay-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Section title style */
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold text-primary uppercase tracking-wider text-center;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  /* Gradient card background */
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
